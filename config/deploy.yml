@@ -1,0 +1,22 @@
+service: smellycampus
+
+image: schrockwell/smellycampus
+
+retain_containers: 1
+
+servers:
+  web:
+    - smellycamp.us
+
+proxy:
+  ssl: true
+  host: smellycamp.us
+  app_port: 4567
+
+registry:
+  server: localhost:5555
+
+# Build remotely, on the correct architecture
+builder:
+  arch: amd64
+  remote: ssh://root@kamal.schrockwell.com
